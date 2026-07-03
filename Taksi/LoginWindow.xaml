@@ -1,0 +1,45 @@
+<Window x:Class="Taksi.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Такси — вход"
+        Height="420" Width="420"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
+        Background="{DynamicResource MaterialDesign.Brush.Background}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,24">
+            <materialDesign:PackIcon Kind="Taxi" Width="56" Height="56" HorizontalAlignment="Center"
+                                     Foreground="{DynamicResource MaterialDesign.Brush.Primary}" />
+            <TextBlock Text="Система управления такси" FontSize="20" FontWeight="SemiBold"
+                       HorizontalAlignment="Center" Margin="0,12,0,0"/>
+            <TextBlock Text="admin_so / hashed_pass_1  •  disp_ak / hashed_pass_2"
+                       Opacity="0.6" FontSize="11" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <TextBox x:Name="LoginBox"
+                     materialDesign:HintAssist.Hint="Логин"
+                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                     Margin="0,0,0,16"/>
+            <PasswordBox x:Name="PasswordBox"
+                         materialDesign:HintAssist.Hint="Пароль"
+                         Style="{StaticResource MaterialDesignOutlinedPasswordBox}"
+                         KeyDown="PasswordBox_KeyDown"/>
+            <TextBlock x:Name="ErrorText" Foreground="IndianRed" Margin="0,12,0,0"
+                       TextWrapping="Wrap" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <Button Grid.Row="2" Content="Войти" Margin="0,16,0,0" Height="40"
+                Style="{StaticResource MaterialDesignRaisedButton}"
+                Click="LoginButton_Click"/>
+    </Grid>
+</Window>
